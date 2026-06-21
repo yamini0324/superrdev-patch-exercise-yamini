@@ -1,0 +1,25 @@
+Handwritten notes guidance (one line per bullet to handwrite):
+
+- File: backend/src/main/java/com/internal/tasktracker/TaskRepository.java
+  - Bug: WHERE clause operator precedence returned archived tasks or incorrect matches.
+  - Discovery: Code inspection of native SQL vs schema and sample data.
+  - Root cause: Missing parentheses around title/description OR conditions.
+  - Fix: Grouped (title OR description) and ensured archived = FALSE applied always.
+
+- File: backend/src/main/java/com/internal/tasktracker/TaskController.java
+  - Bug: Invalid status param caused exceptions; artificial Thread.sleep slowed responses; missing error responses.
+  - Discovery: Manual code review and reasoning about user inputs and side effects.
+  - Root cause: Unchecked TaskStatus.valueOf and deliberate sleep for logging.
+  - Fix: Validated status with try/catch returning 400, removed sleep, added SLF4J logging and 500 on unexpected errors.
+
+- File: frontend/src/App.jsx and frontend/src/hooks/useTasks.js
+  - Bug: Pagination not reset on new filter; error state persisted; loading could stay true on error.
+  - Discovery: Read components and hook behaviour; traced UI interactions.
+  - Root cause: Missing effect to reset page; no error clearing and no loading reset in catch.
+  - Fix: Reset page on filter change; clear error at fetch start and set loading false on error.
+
+- File: backend/src/main/resources/application.properties and frontend/vite.config.js
+  - Bug: Port mismatch (backend 9090 vs frontend proxy/readme expecting 8080).
+  - Fix: Set backend server.port=8080 and proxy target to http://localhost:8080.
+
+Handwrite the above bullets clearly and include a short sentence on how you tested each fix (e.g., curl API and UI smoke tests).
